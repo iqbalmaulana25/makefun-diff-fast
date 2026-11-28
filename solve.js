@@ -89,11 +89,9 @@ export function run(input) {
       const v = new Int32Array(d + 1);
       Vs.push(v);
       const prev = Vs[d - 1];
-      // The insertion predecessor of this step (prev[j]) is the deletion
-      // predecessor of the next (prev[(j + 1) - 1]), so carry it over.
-      let pvDel = -1;
-      let pvIns = prev[0];
       for (let j = 0; j <= d; j++) {
+        const pvDel = j > 0 ? prev[j - 1] : -1;
+        const pvIns = j < d ? prev[j] : -1;
         const k = 2 * j - d;
         // A deletion is possible while the predecessor still holds an old
         // line (pv < N); an insertion while it still holds a new line
@@ -110,8 +108,6 @@ export function run(input) {
         } else {
           v[j] = -1;
         }
-        pvDel = pvIns;
-        pvIns = prev[j + 1];
       }
       // Only the diagonal k = N - M can reach both ends; it is j = (N - M + d) / 2,
       // so a row is done when that entry, if it exists, reaches N.
